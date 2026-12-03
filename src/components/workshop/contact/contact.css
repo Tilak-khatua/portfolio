@@ -1,3 +1,4 @@
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .contact-form-grid { display: grid; grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); gap: clamp(30px,6vw,88px); margin-top: 40px; }
 .contact-form-note .contact-note { max-width: 31ch; margin-top: 0; font-size: 15px; line-height: 1.7; }
 .contact-form-note .eyebrow { margin-top: 28px; font-size: 9px; }

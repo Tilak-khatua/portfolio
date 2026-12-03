@@ -13,6 +13,7 @@ export default function ContactForm() {
   const [error, setError] = useState('')
   const [invalidField, setInvalidField] = useState<Field | null>(null)
   const form = useRef<HTMLFormElement>(null)
+  const honeypot = useRef<HTMLInputElement>(null)
   const nameInput = useRef<HTMLInputElement>(null)
   const confirmation = useRef<HTMLHeadingElement>(null)
   const busy = useRef(false)
@@ -31,6 +32,9 @@ export default function ContactForm() {
   const send = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (busy.current || status === 'sent') return
+    // Honeypot: real users never fill this hidden field. Silently accept bots
+    // without relaying through EmailJS, so they don't retry.
+    if (honeypot.current?.value) { setStatus('sent'); return }
     const values = { name: name.trim(), email: email.trim(), message: message.trim() }
     const emptyField = (Object.keys(values) as Field[]).find(field => !values[field])
     if (emptyField) {
@@ -70,6 +74,10 @@ export default function ContactForm() {
       <p>Thanks for writing. I’ll reply by email.</p>
       <button type="button" className="quiet-button" onClick={reset}>Send another ↗</button>
     </div> : <>
+      <div className="honeypot" aria-hidden="true">
+        <label htmlFor={`${id}-company`}>Company (leave this empty)</label>
+        <input ref={honeypot} id={`${id}-company`} name="company" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="message-field" data-contact-field>
         <label htmlFor={`${id}-name`}><span aria-hidden="true">01 /</span> Name</label>
         <input ref={nameInput} id={`${id}-name`} name="name" autoComplete="name" placeholder="Who are you?" value={name} onChange={event => { setName(event.target.value); if (invalidField === 'name') setInvalidField(null) }} required maxLength={120} disabled={sending} aria-invalid={invalidField === 'name' || undefined} aria-describedby={invalidField === 'name' ? `${id}-error` : undefined} />
