@@ -13,6 +13,7 @@ export default defineConfig({
         manualChunks: {
           react: ['react', 'react-dom'],
           gsap: ['gsap'],
+          three: ['three'],
         },
       },
     },

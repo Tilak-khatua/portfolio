@@ -1,0 +1,64 @@
+.film { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; visibility: hidden; padding: var(--top) var(--side) var(--foot); color: var(--ink); cursor: pointer; touch-action: pan-y; }
+.film .top { position: relative; z-index: 1; display: flex; justify-content: flex-end; min-height: 44px; }
+
+/* Progress: three little people. The red one is where you are. */
+.pegs { position: absolute; left: 50%; display: flex; translate: -50% 0; }
+.pegs button { position: relative; width: 44px; height: 44px; opacity: .5; transition: opacity .3s, scale .3s, color .3s; }
+.pegs button::before, .pegs button::after { content: ''; position: absolute; left: 50%; translate: -50% 0; background: currentColor; }
+.pegs button::before { top: 11px; width: 8px; height: 8px; border-radius: 50%; }
+.pegs button::after { top: 18px; width: 12px; height: 14px; border-radius: 2px; clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%); }
+.pegs [aria-current] { color: #ff3d17; opacity: 1; scale: 1.35; }
+
+.say { display: grid; grid-template-columns: 1fr minmax(260px, 25em); align-items: end; gap: clamp(24px, 5vw, 90px); }
+.say h2 { max-width: 10em; font-size: clamp(38px, min(5.6vw, 12vh), 100px); line-height: .94; letter-spacing: -.055em; perspective: 900px; }
+.word { display: inline-block; transform: rotateX(88deg); transform-origin: 50% 92%; opacity: 0; transition: transform .32s cubic-bezier(.6, 0, .9, .4) calc(var(--turn) * 14ms), opacity .1s calc(var(--turn) * 14ms + .22s); }
+.up .word { animation: stand .75s cubic-bezier(.2, 1.25, .35, 1) calc(var(--turn) * 65ms) backwards; transform: none; opacity: 1; }
+@keyframes stand { from { transform: rotateX(-96deg); opacity: 0; } 20% { opacity: 1; } }
+.detail { display: grid; gap: 10px; opacity: 0; text-wrap: pretty; transition: opacity .25s; }
+.up .detail { opacity: 1; transition: opacity .6s .45s; }
+.detail .picks { justify-content: flex-start; min-height: 44px; margin-top: 4px; }
+.hint { opacity: .75; }
+@media (hover: none) { .hint { display: none; } }
+
+.contact { cursor: auto; }
+@media (min-width: 761px) and (min-height: 521px) {
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 25em); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: clamp(24px, 5vw, 90px); }
+  .contact .top { grid-column: 1 / -1; }
+  .contact .floor { height: 100%; }
+  .contact .say { display: contents; }
+  .contact .say h2 { grid-area: 3 / 1; align-self: end; }
+  .contact .detail { grid-area: 2 / 2 / 4 / 3; align-self: end; }
+}
+.letter { display: grid; gap: 6px; user-select: text; -webkit-user-select: text; }
+.letter input, .letter textarea { width: 100%; margin-bottom: 8px; padding: 9px 0; border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; background: none; font-size: max(16px, 1em); resize: none; }
+.letter input:focus-visible, .letter textarea:focus-visible { outline: 0; box-shadow: 0 2px 0 currentColor; }
+.letter [aria-invalid] { border-color: #ff7a5c; }
+.letter .pill { justify-self: start; }
+.letter h3 { font-size: 28px; line-height: 1.1; letter-spacing: -.04em; outline: 0; }
+.letter .problem { color: #ff9b84; }
+.trap { position: absolute; left: -9999px; }
+
+.plain { max-width: 40em; margin: 0 auto; padding: 48px 20px 80px; display: grid; gap: 20px; }
+.plain article { display: grid; gap: 8px; padding-top: 24px; }
+.plain h2 { font-size: 32px; }
+.plain a { margin-right: 16px; }
+
+@media (max-width: 760px) {
+  .pegs { left: 0; translate: -10px 0; }
+  .say { grid-template-columns: 1fr; gap: 12px; }
+  .say h2 { font-size: clamp(34px, min(10.6vw, 7vh), 60px); }
+  .contact .say h2 { font-size: 34px; }
+  .contact { overflow-y: auto; overscroll-behavior: contain; }
+  .contact .floor { flex: 1 0 110px; }
+}
+
+@media (max-height: 520px) and (min-aspect-ratio: 1) {
+  .film { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; column-gap: 20px; }
+  .film .top { grid-area: 1 / 1 / 2 / 3; }
+  .film .floor { grid-area: 2 / 2; height: 100%; }
+  .pegs { left: 0; translate: -10px 0; }
+  .say { grid-area: 2 / 1; grid-template-columns: 1fr; align-content: end; gap: 8px; min-height: 0; }
+  .say h2 { font-size: clamp(26px, min(4.6vw, 11vh), 46px); }
+  .contact .say { overflow-y: auto; align-content: start; }
+  .letter { gap: 2px; }
+}
