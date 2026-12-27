@@ -113,7 +113,6 @@ export function Film({ stage, view, open, onClose }: Props) {
   const project = said.story >= 0 && said.story !== CONTACT_STORY ? projects[said.story] : null
   const words = said.story === CONTACT_STORY ? CONTACT_BEAT : said.story >= 0 ? STORIES[said.story][said.beat] : null
   const last = said.beat === total - 1
-  const code = project?.links?.[0]
   const name = contact ? 'Write to Tilak' : story >= 0 ? `How I built ${projects[story].title}` : 'Story'
 
   return (
@@ -133,7 +132,6 @@ export function Film({ stage, view, open, onClose }: Props) {
             {project && last && <p>Built with {list(project.stack)}.</p>}
             <div className="picks">
               {!last && <button className="pill" onClick={() => tell(beat + 1)}>Keep going</button>}
-              {last && code && <a href={code.href} target="_blank" rel="noreferrer">See the code</a>}
               {last && <span className="hint">Press Esc to go back.</span>}
             </div>
           </>}

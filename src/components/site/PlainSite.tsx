@@ -10,13 +10,12 @@ export function PlainSite() {
       <h1>Tilak Khatua</h1>
       <p className="intro">{INTRO}</p>
       <p>There is usually a crowd here, but this browser can’t draw it. Here’s everything they would have told you.</p>
-      {projects.map(({ slug, title, year, stack, links }, i) => (
+      {projects.map(({ slug, title, year, stack }, i) => (
         <article key={slug}>
           <h2>{title} {year}</h2>
           <p>{LINES[i]}</p>
           {STORIES[i].map(beat => <p key={beat.title}><b>{beat.title}</b> {beat.detail}</p>)}
           <p>Built with {list(stack)}.</p>
-          {links?.map(({ href }) => <a key={href} href={href}>See the code</a>)}
         </article>
       ))}
       <h2>Write to me</h2>
